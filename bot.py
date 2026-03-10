@@ -1,7 +1,11 @@
+import os
+import sqlite3
+from dotenv import load_dotenv
 from telegram import Update
 from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
 from openai import OpenAI
-import sqlite3
+
+load_dotenv()
 
 conn = sqlite3.connect("moneybot.db", check_same_thread=False)
 cursor = conn.cursor()
@@ -24,8 +28,9 @@ CREATE TABLE IF NOT EXISTS expenses (
 
 conn.commit()
 
-TOKEN = "8791343785:AAGkBUOiwZ7cVXCkzcIaIe33QiZkNW4iyyU"
-client = OpenAI(api_key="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")
+TOKEN = os.getenv("TELEGRAM_TOKEN")
+import os
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 income = 0
 expenses = []
